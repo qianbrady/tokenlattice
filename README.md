@@ -36,6 +36,14 @@ python -m TokenLattice import usage.jsonl   # 每行 {"ts","model","prompt_token
 - **坏行跳过**：导入/读取遇到脏数据跳过而非崩溃
 - **纯标准库**：Python ≥3.10 即跑
 
+## 与同类工具的差异
+
+| 工具 | 模式 | TokenLattice 的不同 |
+|---|---|---|
+| Helicone / LiteLLM | API 网关/代理，看板在云端 | 本项目**零网关零账号**：账本是本地 JSONL，你自己的调用日志直接 import 即可 |
+| 同名 tokentrail 类工具（GitHub 多个） | 多为 agent 上下文 token 决策/计量 SDK | 本项目不做拦截与计量 SDK，只做**事后记账→报表→预算门禁**，与任何调用方式解耦 |
+| 云厂商账单 | 月底总额，无法按项目归因 | `--tag` 归因到项目/任务；`local:` 前缀模型统一入账 |
+
 ## License
 
 MIT
