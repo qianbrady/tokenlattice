@@ -6,9 +6,9 @@ import io
 import json
 import unittest
 
-from tokentrail.cli import main
-from tokentrail.report import aggregate, budget_status, render_dashboard, render_weekly_md
-from tokentrail.store import TokentrailError, append_usage, cost_usd, iso_week_of, read_usage
+from tokenlattice.cli import main
+from tokenlattice.report import aggregate, budget_status, render_dashboard, render_weekly_md
+from tokenlattice.store import TokenlatticeError, append_usage, cost_usd, iso_week_of, read_usage
 
 from helpers import SAMPLE_RECORDS, TmpDir
 
@@ -32,7 +32,7 @@ class StoreTests(unittest.TestCase):
         with TmpDir("store") as tmp:
             for r in SAMPLE_RECORDS:
                 append_usage(tmp.root, r)
-            with (tmp.root / ".tokentrail" / "usage.jsonl").open("a", encoding="utf-8") as f:
+            with (tmp.root / ".TokenLattice" / "usage.jsonl").open("a", encoding="utf-8") as f:
                 f.write("这不是JSON\n\n")
             recs = read_usage(tmp.root)
             self.assertEqual(len(recs), len(SAMPLE_RECORDS))
@@ -40,7 +40,7 @@ class StoreTests(unittest.TestCase):
 
     def test_invalid_record_raises(self) -> None:
         with TmpDir("bad") as tmp:
-            with self.assertRaises(TokentrailError):
+            with self.assertRaises(TokenlatticeError):
                 append_usage(tmp.root, {"ts": "t", "model": "x"})  # 缺 token 字段
 
 

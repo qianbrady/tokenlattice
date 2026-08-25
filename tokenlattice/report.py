@@ -41,7 +41,7 @@ def aggregate(records: List[dict], week: Optional[str] = None,
 
 def render_dashboard(agg: Aggregate) -> str:
     """文本条形仪表盘：按模型成本降序。"""
-    lines = ["== tokentrail 成本仪表盘 =="]
+    lines = ["== TokenLattice 成本仪表盘 =="]
     if not agg.calls:
         return "\n".join(lines + ["（暂无记录）"])
     top = sorted(agg.by_model_cost.items(), key=lambda kv: -kv[1])

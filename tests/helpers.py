@@ -27,7 +27,7 @@ def base_tmp() -> Path:
 
 class TmpDir:
     def __init__(self, name: str) -> None:
-        self.root = base_tmp() / f"tokentrail-{name}-{uuid.uuid4().hex[:8]}"
+        self.root = base_tmp() / f"TokenLattice-{name}-{uuid.uuid4().hex[:8]}"
         self.root.mkdir(parents=True, exist_ok=True)
 
     def __enter__(self) -> "TmpDir":

@@ -1,10 +1,10 @@
-"""tokentrail CLI。
+"""TokenLattice CLI。
 
 用法:
-    tokentrail record --model gpt-4o-mini --pt 1200 --ct 300 [--tag cs] [--ts ISO]
-    tokentrail import FILE.jsonl          # 批量导入（坏行跳过）
-    tokentrail dashboard                  # 终端条形仪表盘
-    tokentrail weekly [--week 2026-W35] [--budget 5.0]   # 周报 + 预算告警
+    TokenLattice record --model gpt-4o-mini --pt 1200 --ct 300 [--tag cs] [--ts ISO]
+    TokenLattice import FILE.jsonl          # 批量导入（坏行跳过）
+    TokenLattice dashboard                  # 终端条形仪表盘
+    TokenLattice weekly [--week 2026-W35] [--budget 5.0]   # 周报 + 预算告警
 
 退出码: weekly 超预算时 1；参数/数据错误 2。
 """
@@ -20,7 +20,7 @@ from typing import List, Optional
 
 from .report import aggregate, budget_status, render_dashboard, render_weekly_md
 from .store import (
-    TokentrailError,
+    TokenlatticeError,
     append_usage,
     iso_week_of,
     read_usage,
@@ -28,7 +28,7 @@ from .store import (
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="tokentrail",
+    parser = argparse.ArgumentParser(prog="TokenLattice",
                                      description="本地 LLM 调用成本追踪（零侵入）")
     parser.add_argument("--root", default=".", help="账本所在项目根（默认当前目录）")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -81,7 +81,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.command == "import":
             path = Path(args.file)
             if not path.exists():
-                print(f"tokentrail: 错误: 文件不存在: {path}", file=sys.stderr)
+                print(f"TokenLattice: 错误: 文件不存在: {path}", file=sys.stderr)
                 return 2
             ok = skipped = 0
             for line in path.read_text(encoding="utf-8").splitlines():
@@ -92,7 +92,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     rec = json.loads(line)
                     append_usage(root, rec)
                     ok += 1
-                except (ValueError, KeyError, TypeError, TokentrailError):
+                except (ValueError, KeyError, TypeError, TokenlatticeError):
                     skipped += 1
             print(f"导入 {ok} 条，跳过 {skipped} 条坏行。")
             return 0
@@ -108,7 +108,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             if not week and records:
                 week = max(iso_week_of(str(r["ts"])) for r in records)
             if not week:
-                print("tokentrail: 没有任何记录可出周报。")
+                print("TokenLattice: 没有任何记录可出周报。")
                 return 2
             agg = aggregate(records, week=week)
             md = render_weekly_md(records, week, agg)
@@ -125,8 +125,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                 print(alert, file=sys.stderr)
                 return 1
             return 0
-    except TokentrailError as exc:
-        print(f"tokentrail: 错误: {exc}", file=sys.stderr)
+    except TokenlatticeError as exc:
+        print(f"TokenLattice: 错误: {exc}", file=sys.stderr)
         return 2
     return 2
 

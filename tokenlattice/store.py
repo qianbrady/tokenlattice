@@ -1,4 +1,4 @@
-"""tokentrail —— 本地 LLM 调用成本追踪。
+"""TokenLattice —— 本地 LLM 调用成本追踪。
 
 零侵入：你只需要把每次调用的 token 数以一行 JSON 记进账本（或用 `record` 子命令），
 剩下的聚合、定价、周报、预算告警全是本地离线计算。
@@ -13,7 +13,7 @@ from typing import List, Optional
 
 import datetime as _dt
 
-STORE_DIR = ".tokentrail"
+STORE_DIR = ".TokenLattice"
 USAGE_FILE = "usage.jsonl"
 
 # 参考价：USD / 1M tokens (输入, 输出)。仅作估算，随官方价目浮动；
@@ -26,7 +26,7 @@ PRICING = {
 }
 
 
-class TokentrailError(Exception):
+class TokenlatticeError(Exception):
     """业务错误：友好消息 + 非零退出码。"""
 
 
@@ -51,7 +51,7 @@ def append_usage(root: Path, record: dict) -> dict:
             "tag": str(record.get("tag", "")),
         }
     except (KeyError, ValueError) as exc:
-        raise TokentrailError(f"记录字段不合法: {exc}") from exc
+        raise TokenlatticeError(f"记录字段不合法: {exc}") from exc
     with store_path(root).open("a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
     return rec
