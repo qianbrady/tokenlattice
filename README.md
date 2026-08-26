@@ -47,3 +47,32 @@ python -m TokenLattice import usage.jsonl   # 每行 {"ts","model","prompt_token
 ## License
 
 MIT
+
+## Install
+
+```bash
+pip install -e .
+```
+
+## Quickstart
+
+1. `git clone https://github.com/qianbrady/tokenlattice`
+2. `pip install -e .`
+3. Run `python -m tokenlattice --help` - full usage on screen
+
+## Usage
+
+```text
+$ python -m tokenlattice --help
+usage: TokenLattice [-h] [--root ROOT] {record,import,dashboard,weekly} ...
+本地 LLM 调用成本追踪（零侵入）
+positional arguments:
+  {record,import,dashboard,weekly}
+    record              记录一次调用
+    import              从 JSONL 批量导入
+    dashboard           终端条形仪表盘
+```
+
+## Contributing
+
+Issues and PRs welcome - run `pytest` locally before submitting.
