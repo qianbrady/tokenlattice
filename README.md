@@ -4,7 +4,7 @@
 >
 > TokenLattice —— 零侵入记录每次 LLM 调用的 token 与成本：终端仪表盘 + Markdown 周报 + 预算告警，全程本地离线。
 
-![tests](https://img.shields.io/badge/tests-14%2F14-green) ![license](https://img.shields.io/badge/license-MIT-blue)
+![tests](https://github.com/qianbrady/tokenlattice/actions/workflows/ci.yml/badge.svg) ![license](https://img.shields.io/badge/license-MIT-blue)
 
 ## 解决什么问题
 
